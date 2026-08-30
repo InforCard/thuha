@@ -1,0 +1,725 @@
+/* ===========================
+   CSS Variables & Reset
+   =========================== */
+:root {
+  --sky-top: #87CEEB;
+  --sky-bottom: #c4e4f7;
+  --mint: #A8E6CF;
+  --pastel-pink: #FFB7C5;
+  --pastel-purple: #D4A5FF;
+  --pastel-yellow: #FFEAA7;
+  --pastel-blue: #74b9ff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --text-dark: #2d3436;
+  --text-muted: #636e72;
+  --tiktok-gradient-1: #FF6B9D;
+  --tiktok-gradient-2: #C44DFF;
+  --tiktok-gradient-3: #25F4EE;
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.15);
+  --font-main: 'Fredoka', 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ===========================
+   Layer 1: Sky Background
+   =========================== */
+.bg-sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg,
+    #7EC8E3 0%,
+    #A8D8EA 25%,
+    #C4E4F7 50%,
+    #D4F0FF 70%,
+    #E8F8FF 85%,
+    #A8E6CF 95%,
+    #8FD9A8 100%
+  );
+  z-index: 0;
+}
+
+/* ===========================
+   Layer 2: Clouds
+   =========================== */
+.clouds-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 4rem;
+  opacity: 0.7;
+  filter: blur(1px);
+  animation: cloudFloat linear infinite;
+}
+
+.cloud-1 {
+  top: 5%;
+  left: -10%;
+  font-size: 5rem;
+  animation-duration: 35s;
+  opacity: 0.5;
+}
+
+.cloud-2 {
+  top: 12%;
+  left: 30%;
+  font-size: 3.5rem;
+  animation-duration: 45s;
+  animation-delay: -10s;
+  opacity: 0.6;
+}
+
+.cloud-3 {
+  top: 8%;
+  left: 60%;
+  font-size: 4.5rem;
+  animation-duration: 40s;
+  animation-delay: -20s;
+  opacity: 0.55;
+}
+
+.cloud-4 {
+  top: 18%;
+  left: -5%;
+  font-size: 3rem;
+  animation-duration: 50s;
+  animation-delay: -5s;
+  opacity: 0.45;
+}
+
+@keyframes cloudFloat {
+  0%   { transform: translateX(-100px); }
+  100% { transform: translateX(calc(100vw + 150px)); }
+}
+
+/* ===========================
+   Layer 3: Floating Decorations
+   =========================== */
+.floating-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.deco {
+  position: absolute;
+  animation: decoFloat 6s ease-in-out infinite;
+  opacity: 0.8;
+}
+
+.deco-star1   { top: 6%;  left: 8%;  font-size: 1.5rem; animation-delay: 0s;    animation-duration: 5s; }
+.deco-star2   { top: 10%; right: 12%; font-size: 1.2rem; animation-delay: -2s;   animation-duration: 7s; }
+.deco-sparkle1{ top: 15%; left: 25%; font-size: 1.3rem; animation-delay: -1s;   animation-duration: 4s; }
+.deco-sparkle2{ top: 20%; right: 20%; font-size: 1rem;  animation-delay: -3s;   animation-duration: 6s; }
+.deco-gem     { bottom: 25%; left: 6%;  font-size: 1.5rem; animation-delay: -2s; animation-duration: 8s; }
+.deco-gift    { bottom: 30%; right: 8%; font-size: 1.8rem; animation-delay: -1s; animation-duration: 7s; }
+.deco-balloon { top: 25%; left: 5%;  font-size: 2rem;   animation-delay: 0s;    animation-duration: 5s; }
+.deco-flower1 { bottom: 18%; left: 15%; font-size: 1.5rem; animation-delay: -4s; animation-duration: 6s; }
+.deco-flower2 { bottom: 20%; right: 15%; font-size: 1.3rem; animation-delay: -2s; animation-duration: 5s; }
+.deco-coin    { top: 30%; right: 6%;  font-size: 1.4rem; animation-delay: -3s;  animation-duration: 7s; }
+
+@keyframes decoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-12px) rotate(5deg); }
+  50%      { transform: translateY(-6px) rotate(-3deg); }
+  75%      { transform: translateY(-15px) rotate(3deg); }
+}
+
+/* ===========================
+   Layer 4: Ground / Island
+   =========================== */
+.ground-layer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.island {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 80px;
+  background: linear-gradient(180deg, #8FD9A8 0%, #6BCB77 40%, #4CAF50 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.grass-row {
+  position: absolute;
+  bottom: 55px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.grass-emoji {
+  animation: grassSway 3s ease-in-out infinite;
+}
+
+.grass-emoji:nth-child(odd)  { animation-delay: -1s; }
+.grass-emoji:nth-child(even) { animation-delay: -2s; }
+
+@keyframes grassSway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(5deg); }
+}
+
+.tree {
+  position: absolute;
+  bottom: 50px;
+  font-size: 2.8rem;
+  opacity: 0.7;
+}
+
+.tree-left  { left: 5%; }
+.tree-right { right: 5%; }
+
+.house-deco {
+  position: absolute;
+  bottom: 55px;
+  right: 18%;
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+/* ===========================
+   Layer 5: Main BIO Card
+   =========================== */
+.card {
+  position: relative;
+  z-index: 10;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid var(--card-border);
+  border-radius: 30px;
+  padding: 30px 28px 24px;
+  width: 380px;
+  max-width: 92vw;
+  text-align: center;
+  color: var(--text-dark);
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset,
+    0 2px 0 rgba(255, 255, 255, 0.5) inset;
+  animation: cardEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  margin: 20px auto;
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Card Header Decoration */
+.card-header-deco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.75rem;
+  color: var(--pastel-purple);
+  font-family: var(--font-main);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.card-header-deco span:first-child,
+.card-header-deco span:last-child {
+  font-size: 1rem;
+  animation: starPulse 2s ease-in-out infinite;
+}
+
+.card-header-deco span:last-child {
+  animation-delay: -1s;
+}
+
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.3); opacity: 0.7; }
+}
+
+/* Bio Section */
+.bio-section {
+  margin-bottom: 16px;
+}
+
+.name {
+  font-family: var(--font-main);
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.role {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ===========================
+   Game Stats Bar (Decorative)
+   =========================== */
+.game-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: linear-gradient(135deg, rgba(168, 230, 207, 0.4), rgba(212, 165, 255, 0.3));
+  border-radius: 16px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+
+.stat-icon {
+  font-size: 1.1rem;
+}
+
+.stat-label {
+  font-family: var(--font-main);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0 4px;
+}
+
+/* ===========================
+   Pet Area
+   =========================== */
+.pet-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  min-height: 110px;
+}
+
+.pet {
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s ease;
+  animation: petIdle 3s ease-in-out infinite;
+}
+
+.pet-img {
+  width: 130px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.pet:hover {
+  transform: scale(1.1);
+}
+
+.pet-body {
+  position: relative;
+}
+
+.pet-svg {
+  width: 90px;
+  height: 90px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.pet-shadow {
+  width: 50px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  margin: -5px auto 0;
+  animation: petShadow 3s ease-in-out infinite;
+}
+
+.pet-paw {
+  font-size: 1rem;
+  margin-top: 2px;
+  opacity: 0.5;
+}
+
+@keyframes petIdle {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes petShadow {
+  0%, 100% { transform: scaleX(1);   opacity: 0.08; }
+  50%      { transform: scaleX(0.7); opacity: 0.04; }
+}
+
+/* Pet bounce on click */
+.pet.bounce {
+  animation: petBounce 0.5s ease;
+}
+
+@keyframes petBounce {
+  0%   { transform: translateY(0) rotate(0); }
+  20%  { transform: translateY(-20px) rotate(-5deg); }
+  40%  { transform: translateY(0) rotate(3deg); }
+  60%  { transform: translateY(-10px) rotate(-2deg); }
+  80%  { transform: translateY(0) rotate(1deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+/* Pet Speech Bubble */
+.pet-speech {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: white;
+  color: var(--text-dark);
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.pet-speech::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.pet-speech.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* ===========================
+   TikTok Button - THE ONLY LINK
+   =========================== */
+.tiktok-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FF6B9D 0%, #C44DFF 50%, #25F4EE 100%);
+  color: white;
+  text-decoration: none;
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 4px 15px rgba(196, 77, 255, 0.3),
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  margin-bottom: 16px;
+}
+
+.tiktok-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 8px 25px rgba(196, 77, 255, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.15),
+    0 0 20px rgba(196, 77, 255, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+.tiktok-btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    0 2px 8px rgba(196, 77, 255, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+  transition-duration: 0.1s;
+}
+
+.tiktok-icon {
+  display: flex;
+  align-items: center;
+}
+
+.tiktok-text {
+  position: relative;
+  z-index: 2;
+}
+
+/* Glow sweep effect */
+.tiktok-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.tiktok-btn:hover .tiktok-glow {
+  left: 100%;
+}
+
+/* ===========================
+   Card Footer Decorations
+   =========================== */
+.card-footer-deco {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+.card-footer-deco span {
+  animation: decoFloat 4s ease-in-out infinite;
+}
+
+.card-footer-deco span:nth-child(1) { animation-delay: 0s; }
+.card-footer-deco span:nth-child(2) { animation-delay: -0.8s; }
+.card-footer-deco span:nth-child(3) { animation-delay: -1.6s; }
+.card-footer-deco span:nth-child(4) { animation-delay: -2.4s; }
+.card-footer-deco span:nth-child(5) { animation-delay: -3.2s; }
+
+/* ===========================
+   Sparkle Particles
+   =========================== */
+.sparkle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkle-particle {
+  position: absolute;
+  font-size: 0.8rem;
+  animation: sparkleRise linear forwards;
+  opacity: 0;
+}
+
+@keyframes sparkleRise {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+  20%  { opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.2); }
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+@media (max-width: 480px) {
+  .card {
+    width: 95vw;
+    padding: 24px 20px 20px;
+    border-radius: 24px;
+    margin: 16px auto;
+  }
+
+  .name {
+    font-size: 1.6rem;
+  }
+
+  .role {
+    font-size: 0.82rem;
+  }
+
+  .game-stats {
+    padding: 8px 12px;
+  }
+
+  .stat-label {
+    font-size: 0.55rem;
+  }
+
+  .stat-value {
+    font-size: 0.85rem;
+  }
+
+  .pet-svg {
+    width: 75px;
+    height: 75px;
+  }
+
+  .pet-img {
+    width: 100px;
+  }
+
+  .pet-area {
+    min-height: 90px;
+  }
+
+  .tiktok-btn {
+    padding: 13px 20px;
+    font-size: 1rem;
+  }
+
+  /* Reduce floating decorations on mobile */
+  .deco-gem,
+  .deco-gift,
+  .deco-coin,
+  .deco-balloon,
+  .deco-flower2 {
+    display: none;
+  }
+
+  .tree, .house-deco {
+    display: none;
+  }
+
+  .cloud {
+    font-size: 2.5rem !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 20px 16px 18px;
+  }
+
+  .name {
+    font-size: 1.4rem;
+  }
+
+  .card-header-deco {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 768px) {
+  .card {
+    width: 400px;
+  }
+}
+
+/* Desktop enhancements */
+@media (min-width: 769px) {
+  .card {
+    width: 420px;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 24px 70px rgba(0, 0, 0, 0.18),
+      0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+      0 2px 0 rgba(255, 255, 255, 0.5) inset;
+    transition: all 0.4s ease;
+  }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

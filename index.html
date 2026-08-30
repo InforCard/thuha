@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thu Hà — My World ✨</title>
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ===== GAME WORLD BACKGROUND LAYERS ===== -->
+    <div class="bg-sky"></div>
+
+    <!-- Clouds Layer -->
+    <div class="clouds-layer">
+      <div class="cloud cloud-1">☁️</div>
+      <div class="cloud cloud-2">☁️</div>
+      <div class="cloud cloud-3">☁️</div>
+      <div class="cloud cloud-4">☁️</div>
+    </div>
+
+    <!-- Floating Decorations -->
+    <div class="floating-decorations">
+      <span class="deco deco-star1">⭐</span>
+      <span class="deco deco-star2">⭐</span>
+      <span class="deco deco-sparkle1">✨</span>
+      <span class="deco deco-sparkle2">✨</span>
+      <span class="deco deco-gem">💎</span>
+      <span class="deco deco-gift">🎁</span>
+      <span class="deco deco-balloon">🎈</span>
+      <span class="deco deco-flower1">🌸</span>
+      <span class="deco deco-flower2">🌸</span>
+      <span class="deco deco-coin">🪙</span>
+    </div>
+
+    <!-- Ground / Island Layer -->
+    <div class="ground-layer">
+      <div class="island"></div>
+      <div class="grass-row">
+        <span class="grass-emoji">🌱</span>
+        <span class="grass-emoji">🌿</span>
+        <span class="grass-emoji">🌱</span>
+        <span class="grass-emoji">🌿</span>
+        <span class="grass-emoji">🌱</span>
+        <span class="grass-emoji">🌿</span>
+        <span class="grass-emoji">🌱</span>
+        <span class="grass-emoji">🌿</span>
+        <span class="grass-emoji">🌱</span>
+        <span class="grass-emoji">🌿</span>
+        <span class="grass-emoji">🌱</span>
+        <span class="grass-emoji">🌿</span>
+      </div>
+      <div class="tree tree-left">🌴</div>
+      <div class="tree tree-right">🌳</div>
+      <div class="house-deco">🏠</div>
+    </div>
+
+    <!-- ===== MAIN BIO CARD ===== -->
+    <div class="card" id="bioCard">
+      <!-- Game-style header -->
+      <div class="card-header-deco">
+        <span>⭐</span>
+        <span>✨ MY WORLD ✨</span>
+        <span>⭐</span>
+      </div>
+
+      <!-- Name & Bio -->
+      <div class="bio-section">
+        <h1 class="name">Thu Hà</h1>
+      </div>
+
+      <!-- Decorative game stats bar -->
+      <div class="game-stats">
+        <div class="stat">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">LEVEL</span>
+          <span class="stat-value">99</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-icon">💎</span>
+          <span class="stat-label">GEMS</span>
+          <span class="stat-value">∞</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-icon">🏆</span>
+          <span class="stat-label">RANK</span>
+          <span class="stat-value">S+</span>
+        </div>
+      </div>
+
+      <!-- Character & Pet -->
+      <div class="pet-area" id="petArea">
+        <div class="pet" id="pet" title="Click me!">
+          <img src="./img/character-pet.png" alt="Character & Pet"
+            class="pet-img" />
+          <div class="pet-shadow"></div>
+        </div>
+        <div class="pet-speech" id="petSpeech"></div>
+      </div>
+
+      <!-- TikTok Button - THE ONLY LINK -->
+      <a href="https://www.tiktok.com/@thuha_2772015?_r=1&_t=ZS-99J9vtuGACa"
+        target="_blank" class="tiktok-btn" id="tiktokBtn">
+        <span class="tiktok-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path
+              d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.75a8.18 8.18 0 004.76 1.52V6.84a4.83 4.83 0 01-1-.15z" />
+          </svg>
+        </span>
+        <span class="tiktok-text">TikTok</span>
+        <span class="tiktok-glow"></span>
+      </a>
+
+      <!-- Bottom decorations -->
+      <div class="card-footer-deco">
+        <span>🌸</span>
+        <span>⭐</span>
+        <span>🎁</span>
+        <span>💎</span>
+        <span>🌸</span>
+      </div>
+    </div>
+
+    <!-- Sparkle particles container -->
+    <div class="sparkle-container" id="sparkleContainer"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
